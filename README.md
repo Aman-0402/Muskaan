@@ -1,0 +1,20 @@
+# Muskaan
+
+A frontend-only sample website for dental clinics, shown to clinic owners in Bokaro Steel City to sell them a website. English and Hindi (switch in the header). No backend.
+
+- **Live:** https://aman-0402.github.io/Muskaan/
+- **Part of:** the freelance portfolio at https://aman-0402.github.io/freelancer/ (Work page)
+
+> The clinic, dentists, prices and phone number are made up.
+
+## What is inside
+
+| Page | What it has |
+|---|---|
+| Home | A pain finder (tap the place, say how it feels, get a likely cause and next step), a 3D jaw you can turn (healthy, cavity, filling, crown, braces, implant), popular treatments, the first visit step by step |
+| Treatments | Eleven treatments with sample starting prices, what is done and what to expect, filtered by kind |
+| Book | A booking request (dentist, treatment, day, morning or evening) and a short question form, both sent on WhatsApp |
+| About | How the clinic works, the two sample dentists, common questions |
+| Contact | Opening hours with live open or closed status, address, map on request, call and WhatsApp |
+
+Phones get a drawn picture first, with the 3D jaw one tap away.

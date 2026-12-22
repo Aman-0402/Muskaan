@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { AREAS, SYMPTOMS, advise } from "../src/finder.js";
+
+test("every area and feeling gives an answer with a cause, a tip and a treatment", () => {
+  for (const a of AREAS) for (const s of SYMPTOMS) {
+    const r = advise(a.id, s.id);
+    assert.ok(r, `${a.id} ${s.id}`);
+    assert.ok(r.cause && r.why && r.tip && r.treat.length && ["today", "soon"].includes(r.urgency), `${a.id} ${s.id}`);
+  }
+});
+
+test("throbbing pain and swelling need a visit today", () => {
+  assert.equal(advise("lower", "throb").urgency, "today");
+  assert.equal(advise("front", "swell").urgency, "today");
+  assert.equal(advise("upper", "cold").urgency, "soon");
+});
+
+test("a sore far-back tooth points to the wisdom tooth, and jaw pain to clenching", () => {
+  assert.deepEqual(advise("wisdom", "chew").treat, ["wisdom", "checkup"]);
+  assert.match(advise("jaw", "throb").cause, /Clenching/);
+});
+
+test("unknown input gives nothing", () => {
+  assert.equal(advise("toe", "cold"), null);
+  assert.equal(advise("front", "itch"), null);
+});

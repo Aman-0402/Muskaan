@@ -1,0 +1,57 @@
+import { useEffect, useState } from "react";
+import { indiaNow } from "./logic.js";
+
+/** India time, refreshed twice a minute so "open now" stays true on an open tab. */
+export function useNow() {
+  const [now, setNow] = useState(indiaNow);
+  useEffect(() => {
+    const id = setInterval(() => setNow(indiaNow()), 30_000);
+    return () => clearInterval(id);
+  }, []);
+  return now;
+}
+
+/** Scroll reveals and the pointer glow. Content stays visible if the visitor prefers no motion. */
+export function useMotion() {
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.documentElement.classList.add("motion");
+
+    const seen = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in");
+        seen.unobserve(e.target);
+      }),
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    document.querySelectorAll("[data-reveal]").forEach((el) => seen.observe(el));
+
+    // Mouse only: touch scrolling should not tilt cards.
+    let active: HTMLElement | null = null;
+    const rest = (card: HTMLElement | null) => {
+      card?.style.setProperty("--rx", "0deg");
+      card?.style.setProperty("--ry", "0deg");
+    };
+    const glow = (e: PointerEvent) => {
+      const card = e.pointerType === "mouse" ? (e.target as Element).closest<HTMLElement>("[data-glow]") : null;
+      if (card !== active) { rest(active); active = card; }
+      if (!card) return;
+      const box = card.getBoundingClientRect();
+      const x = e.clientX - box.left;
+      const y = e.clientY - box.top;
+      card.style.setProperty("--mx", `${x}px`);
+      card.style.setProperty("--my", `${y}px`);
+      card.style.setProperty("--ry", `${((x / box.width) * 2 - 1) * 4}deg`);
+      card.style.setProperty("--rx", `${(1 - (y / box.height) * 2) * 4}deg`);
+    };
+    const leave = () => { rest(active); active = null; };
+    document.documentElement.addEventListener("pointerleave", leave);
+    addEventListener("pointermove", glow, { passive: true });
+    return () => {
+      seen.disconnect();
+      removeEventListener("pointermove", glow);
+      document.documentElement.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+}

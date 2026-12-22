@@ -1,0 +1,154 @@
+/* Smooth move between pages in browsers that support it. */
+@view-transition {
+  navigation: auto;
+}
+
+/* Arrival on first load */
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+.word {
+  display: inline-block;
+}
+
+.settle {
+  animation: settle 9s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+
+/* Reveal on scroll: only once the script has turned motion on. */
+.motion [data-reveal] {
+  opacity: 0;
+  translate: 0 36px;
+  transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0s);
+}
+
+.motion [data-reveal].in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Hero and page head photos zoom in slowly and drift up as the page scrolls. */
+@supports (animation-timeline: scroll()) {
+  .motion .hero-zoom {
+    animation: hero-zoom linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 90vh;
+  }
+}
+
+/* Photo cards: light follows the pointer, photo leans in, card tilts toward the pointer. */
+[data-glow] {
+  position: relative;
+}
+
+.motion [data-glow] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-glow]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.22), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+[data-glow]:hover::after {
+  opacity: 1;
+}
+
+.zoom {
+  transition: scale 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-glow]:hover .zoom {
+  scale: 1.07;
+}
+
+/* Heartbeat line draws itself, then a pulse runs along it. */
+.beat path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.motion .beat path {
+  stroke-dashoffset: 1;
+}
+
+.motion .beat.in path {
+  animation: draw 2.4s ease-in-out forwards;
+}
+
+.motion .beat[data-reveal] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.live-dot {
+  position: relative;
+}
+
+.live-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: currentColor;
+  animation: ping 1.8s ease-out 5;
+}
+
+.marquee {
+  animation: slide 32s linear infinite;
+}
+
+.marquee-box:hover .marquee,
+.marquee-box[data-paused="true"] .marquee {
+  animation-play-state: paused;
+}
+
+/* The line joining the booking steps fills as the section arrives. */
+.motion .step-line {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.23, 1, 0.32, 1) 0.2s;
+}
+
+.motion .in .step-line {
+  clip-path: inset(0);
+}
+
+.bubble {
+  animation: pop 0.35s ease both;
+}
+
+.menu {
+  animation: rise 0.3s ease both;
+}
+
+@keyframes hero-zoom { to { scale: 1.14; translate: 0 -4%; } }
+@keyframes rise { from { opacity: 0; translate: 0 28px; } }
+@keyframes settle { from { scale: 1.14; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes ping { to { scale: 2.8; opacity: 0; } }
+@keyframes slide { to { translate: -50% 0; } }
+@keyframes pop { from { opacity: 0; scale: 0.94; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Sparkles in the hero picture twinkle slowly. */
+.sparkle { transform-box: fill-box; transform-origin: center; animation: twinkle 3.2s ease-in-out infinite; }
+@keyframes twinkle { 50% { scale: 0.7; opacity: 0.55; } }
+.finder-pop { animation: pop 0.35s ease both; }
