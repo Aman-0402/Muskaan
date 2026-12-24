@@ -4,6 +4,7 @@ A frontend-only sample website for dental clinics, shown to clinic owners in Bok
 
 - **Live:** https://aman-0402.github.io/Muskaan/
 - **Part of:** the freelance portfolio at https://aman-0402.github.io/freelancer/ (Work page)
+- **Want a site like this?** Pick the features and send them on WhatsApp: https://aman-0402.github.io/freelancer/work/muskaan/start/
 
 > The clinic, dentists, prices and phone number are made up.
 
