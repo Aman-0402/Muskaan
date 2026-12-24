@@ -42,3 +42,7 @@ Making this site for a real clinic (do not push a real clinic's data to this pub
 
 - 2026-12-23: the 3D jaw was rebuilt (`src/three/jaw.ts`). Teeth now have real proportions and touch along a flattened-oval arch (shovel-shaped front teeth, pointed canines, cusped back teeth, tapering roots, shaded from cervix to edge). The gum is a lofted horseshoe that closes at both ends, and teeth roots stay inside it. A built-in studio light (`RoomEnvironment`, no download) gives the enamel, metal and gum a glossy look. In the treatment views the jaws part a little; the cavity, filling, braces (with coral bands) and implant (threaded post, gold abutment, crown) were redrawn to fit.
 - 2026-12-23: first version. Five pages, English and Hindi, pain finder, 3D jaw with five treatment views, eleven treatments with sample prices, booking request and a short question form on WhatsApp, first-visit steps, two sample dentists, drawn opening. Checked: tsc, 33 tests, build, axe 0 on all pages at 1280 and 390 (English) and on Home at 390 (Hindi), no sideways scroll 320 to 2560 in English and at 320, 390 and 1280 in Hindi. Not tested: real iPhone, Mac or Android devices.
+
+## Copyright header
+
+Every source file starts with the copyright notice from LICENSE (`/*! ... */` in ts, tsx, js, mjs and css; an HTML comment in html). Put the same notice at the top of every new file and never remove it. Keep `LICENSE`, the README section and the package.json author and license fields.
