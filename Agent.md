@@ -2,7 +2,7 @@
 
 ## Goal
 
-Muskaan is a frontend-only sample website for dental clinics, shown to clinic owners in Bokaro Steel City to sell them a website. React, Vite, Tailwind. English and Hindi (switch in the header). No backend. It is a separate demo from CareUHere (a general clinic) and from Rahat (orthopedic and physiotherapy): the owner wants one site per specialty.
+Muskaan is a frontend-only sample website for dental clinics, shown to clinic owners in Lucknow to sell them a website. React, Vite, Tailwind. English and Hindi (switch in the header). No backend. It is a separate demo from CareUHere (a general clinic) and from Rahat (orthopedic and physiotherapy): the owner wants one site per specialty.
 
 - Live: https://aman-0402.github.io/Muskaan/
 - Code: https://github.com/Aman-0402/Muskaan
@@ -42,6 +42,8 @@ Making this site for a real clinic (do not push a real clinic's data to this pub
 
 - 2026-12-23: the 3D jaw was rebuilt (`src/three/jaw.ts`). Teeth now have real proportions and touch along a flattened-oval arch (shovel-shaped front teeth, pointed canines, cusped back teeth, tapering roots, shaded from cervix to edge). The gum is a lofted horseshoe that closes at both ends, and teeth roots stay inside it. A built-in studio light (`RoomEnvironment`, no download) gives the enamel, metal and gum a glossy look. In the treatment views the jaws part a little; the cavity, filling, braces (with coral bands) and implant (threaded post, gold abutment, crown) were redrawn to fit.
 - 2026-12-23: first version. Five pages, English and Hindi, pain finder, 3D jaw with five treatment views, eleven treatments with sample prices, booking request and a short question form on WhatsApp, first-visit steps, two sample dentists, drawn opening. Checked: tsc, 33 tests, build, axe 0 on all pages at 1280 and 390 (English) and on Home at 390 (Hindi), no sideways scroll 320 to 2560 in English and at 320, 390 and 1280 in Hindi. Not tested: real iPhone, Mac or Android devices.
+
+- 2026-12-30: made for Uttar Pradesh rules. Sample address moved to Lucknow. New Registration and rates section on About (linked from the footer): State Dental Council registration number for each dentist, clinic registration number, link to the rate list, and what the clinic does not claim (no cure promise, no before-and-after pictures, no invented reviews, not a diagnosis). Numbers are made up (`src/registration.ts`); replace them for a real clinic. Hindi added.
 
 ## Copyright header
 

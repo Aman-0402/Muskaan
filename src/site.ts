@@ -17,11 +17,11 @@
 // Made-up details. Replace all of them with the real clinic's before it goes live for them.
 export const CLINIC = {
   name: "Muskaan",
-  tagline: "Dental clinic in Bokaro Steel City",
+  tagline: "Dental clinic in Lucknow",
   // 10-digit mobile without +91. Empty: WhatsApp asks which contact, Call is hidden.
   phone: "9852104967",
-  address: "Main Road, Sector 4, Bokaro Steel City, Jharkhand 827004",
-  mapQuery: "Sector 4, Bokaro Steel City",
+  address: "Vibhuti Khand, Gomti Nagar, Lucknow, Uttar Pradesh 226010",
+  mapQuery: "Gomti Nagar, Lucknow",
   // 0 is Sunday. Times are India time, 24 hour.
   hours: {
     0: [["10:00", "13:00"]],

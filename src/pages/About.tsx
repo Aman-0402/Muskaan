@@ -16,6 +16,7 @@
 
 import { PageHead, SectionHead } from "../components/Blocks";
 import Faq from "../components/Faq";
+import Registration from "../components/Registration";
 import Team from "../components/Team";
 import { t } from "../i18n";
 
@@ -41,6 +42,7 @@ export default function About() {
         </ul>
       </section>
       <Team />
+      <Registration />
       <Faq />
     </>
   );

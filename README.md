@@ -1,6 +1,6 @@
 # Muskaan
 
-A frontend-only sample website for dental clinics, shown to clinic owners in Bokaro Steel City to sell them a website. English and Hindi (switch in the header). No backend.
+A frontend-only sample website for dental clinics, shown to clinic owners in Lucknow to sell them a website. English and Hindi (switch in the header). No backend.
 
 - **Live:** https://aman-0402.github.io/Muskaan/
 - **Part of:** the freelance portfolio at https://aman-0402.github.io/freelancer/ (Work page)

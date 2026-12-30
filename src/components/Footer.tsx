@@ -72,7 +72,7 @@ export default function Footer() {
       </div>
 
       <div className="wrap mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-6 text-sm text-white/70">
-        <p>{t("Pictures drawn for this site.")}</p>
+        <p>{t("Pictures drawn for this site.")} <a className="font-semibold text-white underline" href={`${PAGES[3].href}#registration`}>{t("Registration and rates")}</a></p>
         {DEVELOPER.name && (
           <p>
             {t("Website by")} {DEVELOPER.phone

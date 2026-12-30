@@ -33,7 +33,7 @@ for (const file of files("src")) {
 
 // Texts kept in data files and passed to t(variable) later. Only sentences and names: not ids, times or code.
 const DATA = ["src/site.ts", "src/finder.js", "src/clinic.ts", "src/components/Viewer.tsx", "src/components/FirstVisit.tsx", "src/components/Faq.tsx", "src/components/Team.tsx", "src/pages/About.tsx"];
-const SKIP = new Set(["Muskaan", "Aman Raj", "Sector 4, Bokaro Steel City", "Asia/Kolkata"]);
+const SKIP = new Set(["Muskaan", "Aman Raj", "Gomti Nagar, Lucknow", "Asia/Kolkata"]);
 const data = new Set();
 for (const file of DATA) {
   for (const m of readFileSync(file, "utf8").matchAll(/"((?:[^"\\]|\\.)*)"/g)) {
