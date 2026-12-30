@@ -36,9 +36,7 @@ export default function Footer() {
         <div className="grid content-start gap-4">
           <div className="text-white"><Logo /></div>
           <p className="max-w-[32ch]">{t("{tagline}. Send one message and the clinic confirms your time.", { tagline: t(CLINIC.tagline) })}</p>
-          <p className={`flex items-center gap-2.5 font-semibold ${status.open ? "text-[#8be8b2]" : "text-sun"}`}>
-            <span className="size-2.5 shrink-0 rounded-full bg-current" aria-hidden />{status.text}
-          </p>
+          <p className={`font-semibold ${status.open ? "text-[#8be8b2]" : "text-sun"}`}>{status.text}</p>
           <a className="btn btn-sun self-start text-ink" href={BOOK}>{t("Book a visit")}</a>
         </div>
 
@@ -57,8 +55,8 @@ export default function Footer() {
           <h2 className={heading}>{t("Hours")}</h2>
           <dl className="grid gap-2">
             {groupHours(CLINIC.hours, getLang()).map(({ days, label, text }) => (
-              <div key={label} className={days.includes(now.day) ? "text-white" : ""}>
-                <dt className="font-semibold">{label}{days.includes(now.day) && <span className="ml-2 rounded-full bg-sun px-2 py-0.5 text-xs font-bold text-ink">{t("Today")}</span>}</dt>
+              <div key={label} className={days.includes(now.day) ? "border-l-4 border-sun pl-3 text-white" : ""}>
+                <dt className="font-semibold">{label}</dt>
                 <dd>{text}</dd>
               </div>
             ))}

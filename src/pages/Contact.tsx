@@ -56,7 +56,7 @@ export default function Contact() {
           )}
           <MapEmbed />
           <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />{t("Open in Google Maps")}</a>
-          <p className="mt-4 rounded-2xl bg-sun-soft p-4">
+          <p className="mt-4 rounded-lg bg-sun-soft p-4">
             {rich("For swelling of the face, a fever or trouble breathing, go to the nearest hospital or call {link}. Do not wait for a reply on WhatsApp.", { link: <a className="font-bold underline" href="tel:112">112</a> })}
           </p>
         </div>

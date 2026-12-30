@@ -34,7 +34,7 @@ export default function About() {
         <SectionHead id="promise-title" title="How we work" />
         <ul className="mt-8 grid gap-6 md:grid-cols-3">
           {PROMISES.map(([title, text]) => (
-            <li key={title} data-reveal className="rounded-[2rem] bg-peach p-6 sm:p-8">
+            <li key={title} data-reveal className="rounded-xl bg-sky p-6 sm:p-8">
               <h3 className="font-display text-2xl font-bold">{t(title)}</h3>
               <p className="mt-2 text-lg">{t(text)}</p>
             </li>

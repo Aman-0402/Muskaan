@@ -43,8 +43,8 @@ export default function Faq() {
 
         <div data-reveal className="grid gap-3">
           {QUESTIONS.map(([question, answer]) => (
-            <details key={question} name="faq" className="group rounded-2xl border border-line bg-white open:border-accent/40 open:shadow-lg open:shadow-ink/5">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-3 font-display text-lg font-bold marker:hidden [&::-webkit-details-marker]:hidden">
+            <details key={question} name="faq" className="group rounded-lg border border-line bg-white open:border-accent/40 open:shadow-lg open:shadow-ink/5">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-5 py-3 font-display text-lg font-bold marker:hidden [&::-webkit-details-marker]:hidden">
                 {t(question)}
                 <Plus size={22} className="shrink-0 text-accent transition-transform duration-200 group-open:rotate-45" aria-hidden />
               </summary>

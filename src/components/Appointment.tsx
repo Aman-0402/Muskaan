@@ -97,7 +97,7 @@ export function Appointment() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-      <form data-reveal noValidate onSubmit={send} className="grid gap-4 rounded-[2rem] border border-line bg-white p-6 sm:p-10">
+      <form data-reveal noValidate onSubmit={send} className="grid gap-4 rounded-xl border border-line bg-white p-6 sm:p-10">
         <h2 className="font-display text-3xl font-bold">{t("Book a visit")}</h2>
 
         <label className="label">{t("Patient name")}
@@ -147,7 +147,7 @@ export function Appointment() {
               }),
             ].map((option) => (
               <label key={option.id}
-                className="flex cursor-pointer flex-col gap-0.5 rounded-xl border border-line bg-white p-3 transition-colors has-[:checked]:border-accent has-[:checked]:bg-peach has-[:checked]:ring-2 has-[:checked]:ring-accent/30 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink">
+                className="flex cursor-pointer flex-col gap-0.5 rounded-xl border border-line bg-white p-3 transition-colors has-[:checked]:border-accent has-[:checked]:bg-sky has-[:checked]:ring-2 has-[:checked]:ring-accent/30 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink">
                 <input className="sr-only" type="radio" name="session" id={`f-session-${option.id}`} value={option.id} disabled={!option.enabled}
                   checked={form.session === option.id}
                   onChange={() => { setForm({ ...form, session: option.id }); setTouched((t) => ({ ...t, session: true })); setSent(false); }} />
@@ -173,10 +173,10 @@ export function Appointment() {
         <p className="text-sm text-muted">{t("Opens WhatsApp with your details filled in. This website stores nothing.")}</p>
       </form>
 
-      <div data-reveal className="rounded-[2rem] bg-peach p-6 sm:p-8 lg:sticky lg:top-24 lg:self-start">
+      <div data-reveal className="rounded-xl bg-sky p-6 sm:p-8 lg:sticky lg:top-24 lg:self-start">
         <h2 className="font-display text-2xl font-bold">{t("Your message")}</h2>
         <p className="mb-6 text-muted">{t("This is what {name} will receive on WhatsApp.", { name: CLINIC.name })}</p>
-        <p key={form.doctor} className="bubble ml-auto max-w-full rounded-2xl rounded-br-sm bg-mint p-4 [overflow-wrap:anywhere] whitespace-pre-wrap shadow">{preview}</p>
+        <p key={form.doctor} className="bubble ml-auto max-w-full rounded-lg rounded-br-sm bg-mint p-4 [overflow-wrap:anywhere] whitespace-pre-wrap shadow">{preview}</p>
       </div>
     </div>
   );

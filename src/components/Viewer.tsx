@@ -80,10 +80,10 @@ export default function Viewer() {
     <section id="viewer" className="wrap scroll-mt-24 py-14 sm:py-20" aria-labelledby="viewer-title">
       <SectionHead id="viewer-title" title="Your teeth, in 3D" text="Turn the jaw, tap a tooth, and see what a cavity, a filling, a crown, braces or an implant looks like." />
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        <div data-reveal className="relative overflow-hidden rounded-[2rem] border border-line bg-gradient-to-b from-peach to-white">
+        <div data-reveal className="relative overflow-hidden rounded-xl border border-line bg-sky">
           <div ref={host} className="h-[min(78vw,26rem)] min-h-72 touch-pan-y lg:h-[30rem]" role="img" aria-label={t("A 3D model of the upper and lower teeth. Drag to turn it, tap a tooth to learn about it.")} />
           {!on && (
-            <div className="absolute inset-0 grid place-items-center gap-3 bg-gradient-to-b from-peach to-white p-6 text-center">
+            <div className="absolute inset-0 grid place-items-center gap-3 bg-sky p-6 text-center">
               <div className="grid justify-items-center gap-4">
                 <SmileRow className="w-72 max-w-full" />
                 <button type="button" className="btn btn-primary btn-lg" onClick={() => setOn(true)}><Box size={20} aria-hidden />{t("Open the 3D jaw")}</button>
@@ -93,7 +93,7 @@ export default function Viewer() {
           {failed && <p className="absolute inset-x-4 bottom-4 rounded-xl bg-white p-3 text-center font-semibold">{t("3D could not start on this device. The pictures and text below still work.")}</p>}
         </div>
 
-        <div data-reveal className="grid content-start gap-4 rounded-[2rem] border border-line bg-white p-5 sm:p-8">
+        <div data-reveal className="grid content-start gap-4 rounded-xl border border-line bg-white p-5 sm:p-8">
           <div role="group" aria-label={t("What to show")} className="flex flex-wrap gap-2">
             {MODES.map((m) => (
               <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => choose(m.id)}
@@ -106,13 +106,13 @@ export default function Viewer() {
               <a className="btn btn-primary w-fit" href={`${import.meta.env.BASE_URL}treatments/#${current.treatment}`}><CalendarCheck size={18} aria-hidden />{t("About this treatment")}</a>
             )}
             {info ? (
-              <div className="finder-pop rounded-2xl bg-peach p-4">
+              <div className="finder-pop rounded-lg bg-sky p-4">
                 <h3 className="font-display text-xl font-bold">{t(info.name)}</h3>
                 <p className="mt-1">{t(info.job)}</p>
                 <p className="mt-2"><b>{t("Common trouble:")}</b> {t(info.trouble)}</p>
               </div>
             ) : (
-              <p className="rounded-2xl bg-peach p-4 text-muted">{t("Tap any tooth in the 3D jaw to learn what it does.")}</p>
+              <p className="rounded-lg bg-sky p-4 text-muted">{t("Tap any tooth in the 3D jaw to learn what it does.")}</p>
             )}
           </div>
           <a className="text-sm text-muted underline" href={BOOK}>{t("Something looks like yours? Book a visit.")}</a>

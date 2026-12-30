@@ -27,7 +27,7 @@ export default function Registration() {
     <section id="registration" className="wrap scroll-mt-24 py-14 sm:py-20" aria-labelledby="reg-title">
       <SectionHead id="reg-title" title="Registration and rates" text="What a patient is entitled to see before choosing a clinic." />
       <div data-reveal className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <div className="self-start rounded-[2rem] border border-line bg-white p-6 sm:p-8">
+        <div className="self-start rounded-xl border border-line bg-white p-6 sm:p-8">
           <h3 className="flex items-center gap-2 font-display text-2xl font-bold"><BadgeCheck size={24} className="text-accent" aria-hidden />{t("Our dentists are registered")}</h3>
           <p className="mt-2 text-lg text-muted">{t("Registered with the {council}.", { council: t(REGISTRATION.council) })}</p>
           <ul className="mt-5 grid gap-4">
@@ -42,7 +42,7 @@ export default function Registration() {
           <p className="mt-2 text-muted">{t("These are sample numbers for a sample site. A real clinic shows its own, on this page and at the clinic desk.")}</p>
         </div>
 
-        <div className="grid content-start gap-4 rounded-[2rem] bg-peach p-6 sm:p-8">
+        <div className="grid content-start gap-4 rounded-xl bg-sky p-6 sm:p-8">
           <h3 className="flex items-center gap-2 font-display text-2xl font-bold"><FileText size={24} className="text-accent" aria-hidden />{t("Rate list")}</h3>
           <p className="text-lg">{t("Every treatment is listed with its starting price. The dentist confirms the cost before any treatment starts.")}</p>
           <a className="btn btn-primary self-start" href={PAGES[1].href}>{t("See the rate list")}</a>

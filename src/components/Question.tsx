@@ -30,7 +30,7 @@ export default function Question() {
     window.open(whatsappUrl(CLINIC.phone, t("Hello {clinic}, this is {who}. {text}", { clinic: CLINIC.name, who, text: text.trim() })), "_blank", "noopener");
   };
   return (
-    <form data-reveal onSubmit={send} className="grid gap-4 rounded-[2rem] border border-line bg-white p-6 sm:p-10">
+    <form data-reveal onSubmit={send} className="grid gap-4 rounded-xl border border-line bg-white p-6 sm:p-10">
       <h2 className="font-display text-3xl font-bold">{t("Just a question?")}</h2>
       <p className="text-muted">{t("Ask about a price, a treatment or a worry. No booking needed.")}</p>
       <label className="label">{t("Your name (optional)")}
