@@ -76,7 +76,7 @@ html:lang(hi) h1 { line-height: 1.2; }
 
 /* The opening (src/components/Loader.tsx), about 4.2 s: tooth drawn 0.2-1.8 s, fill 1.6, sparkle 2.0, smile 1.9-2.6, name 2.5, fade at 3.8. */
 html.intro, html.intro body { overflow: hidden; }
-@keyframes mu-up { from { opacity: 0; translate: 0 0.75rem; } to { opacity: 1; translate: 0 0; } }
+@keyframes mu-up { from { clip-path: inset(0 0 100% 0); translate: 0 0.75rem; } to { clip-path: inset(-2rem); translate: 0 0; } }
 .intro-screen { position: fixed; inset: 0; z-index: 100; display: grid; align-content: center; justify-items: center; padding: 2.5rem 1rem 2rem; color: white; text-align: center; background: var(--color-accent); animation: mu-out 0.45s ease 3.8s forwards; }
 @keyframes mu-out { from { clip-path: inset(0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
 .mu-tooth { width: min(50vw, 13rem, calc(36svh * 0.7)); height: auto; overflow: visible; filter: drop-shadow(0 1rem 2rem rgb(0 0 0 / 0.25)); animation: mu-up 0.5s ease both; }
@@ -87,8 +87,8 @@ html.intro, html.intro body { overflow: hidden; }
 @keyframes mu-draw { to { stroke-dashoffset: 0; } }
 @keyframes mu-fade { to { opacity: 1; } }
 @keyframes mu-twinkle { 0% { opacity: 0; scale: 0.2; } 50% { opacity: 1; scale: 1.3; } 100% { opacity: 1; scale: 1; } }
-.mu-name { margin: 1.25rem 0 0; font: 700 clamp(3rem, 15vw, 6.5rem)/1 var(--font-display); text-shadow: 0 4px 28px rgb(0 0 0 / 0.35); opacity: 0; animation: mu-up 0.7s cubic-bezier(0.23, 1, 0.32, 1) 2.5s forwards; }
-.mu-tag { margin: 0.5rem 0 0; font-size: clamp(1.1rem, 4vw, 1.5rem); color: #ffe9b8; opacity: 0; animation: mu-up 0.7s ease 2.9s forwards; }
+.mu-name { margin: 1.25rem 0 0; font: 700 clamp(3rem, 15vw, 6.5rem)/1 var(--font-display); text-shadow: 0 4px 28px rgb(0 0 0 / 0.35); clip-path: inset(0 0 100% 0); animation: mu-up 0.7s cubic-bezier(0.23, 1, 0.32, 1) 2.5s forwards; }
+.mu-tag { margin: 0.5rem 0 0; font-size: clamp(1.1rem, 4vw, 1.5rem); color: #ffe9b8; clip-path: inset(0 0 100% 0); animation: mu-up 0.7s ease 2.9s forwards; }
 
 /* Bottom bar on phones: Call is an icon (screen readers still hear "Call") and the main action takes the room left. */
 .quickbar > .btn { flex: 1 1 0; min-width: 0; padding-inline: 0.75rem; white-space: nowrap; }
