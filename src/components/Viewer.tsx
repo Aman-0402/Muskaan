@@ -18,7 +18,7 @@ import { useEffect, useRef, useState } from "react";
 import { Box, CalendarCheck } from "lucide-react";
 import { BOOK } from "../clinic";
 import { t } from "../i18n";
-import { wants3D } from "../wants3d";
+import { lite3D, wants3D } from "../wants3d";
 import type { Mode, ToothType } from "../three/jaw";
 import { SectionHead } from "./Blocks";
 import { SmileRow } from "./SmileArt";
@@ -50,7 +50,19 @@ export default function Viewer() {
   const [picked, setPicked] = useState<ToothType | null>(null);
 
   useEffect(() => {
-    if (wants3D()) setOn(true);
+    if (wants3D()) {
+      setOn(true);
+      return;
+    }
+    const box = host.current;
+    if (!box || !lite3D()) return;
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setOn(true);
+      near.disconnect();
+    }, { rootMargin: "240px 0px" });
+    near.observe(box);
+    return () => near.disconnect();
   }, []);
 
   useEffect(() => {
@@ -81,7 +93,7 @@ export default function Viewer() {
       <SectionHead id="viewer-title" title="Your teeth, in 3D" text="Turn the jaw, tap a tooth, and see what a cavity, a filling, a crown, braces or an implant looks like." />
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div data-reveal className="relative overflow-hidden rounded-xl border border-line bg-sky">
-          <div ref={host} className="h-[min(78vw,26rem)] min-h-72 touch-pan-y lg:h-[30rem]" role="img" aria-label={t("A 3D model of the upper and lower teeth. Drag to turn it, tap a tooth to learn about it.")} />
+          <div ref={host} className="h-[min(calc(100vw-2rem),58svh,26rem)] min-h-72 touch-pan-y lg:h-[30rem]" role="img" aria-label={t("A 3D model of the upper and lower teeth. Drag to turn it, tap a tooth to learn about it.")} />
           {!on && (
             <div className="absolute inset-0 grid place-items-center gap-3 bg-sky p-6 text-center">
               <div className="grid justify-items-center gap-4">

@@ -91,6 +91,9 @@ html.intro, html.intro body { overflow: hidden; }
 .mu-tag { margin: 0.5rem 0 0; font-size: clamp(1.1rem, 4vw, 1.5rem); color: #ffe9b8; clip-path: inset(0 0 100% 0); animation: mu-up 0.7s ease 2.9s forwards; }
 
 /* Bottom bar on phones: Call is an icon (screen readers still hear "Call") and the main action takes the room left. */
+/* A link that stretches over its whole card (the card is position: relative). The hover and press shift or scale is switched off, because a moved or scaled link would shrink the stretched area to the button. */
+.stretch::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.stretch:hover, .stretch:active { translate: none; scale: none; }
 .quickbar > .btn { flex: 1 1 0; min-width: 0; padding-inline: 0.75rem; white-space: nowrap; }
 .quickbar > a[href^="tel:"] { flex: 0 0 3.25rem; gap: 0; font-size: 0; }
 @media (max-width: 22.49rem) { .quickbar > a[href*="wa.me"] { flex: 0 0 3.25rem; gap: 0; font-size: 0; } }

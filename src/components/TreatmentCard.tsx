@@ -30,7 +30,7 @@ export const rupees = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
 export default function TreatmentCard({ item, full = false }: { item: Treatment; full?: boolean }) {
   const Icon = ICONS[item.id] ?? Smile;
   return (
-    <article id={item.id} className="scroll-mt-24 grid content-start gap-3 rounded-xl border border-line bg-white p-6">
+    <article id={item.id} className="card-link relative scroll-mt-24 grid content-start gap-3 rounded-xl border border-line bg-white p-6 transition-[border-color,translate] duration-150 hover:border-ink has-[a:active]:translate-y-px focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-accent">
       <span className="grid size-12 place-items-center rounded-lg bg-sky text-accent"><Icon size={26} aria-hidden /></span>
       <h3 className="font-display text-2xl font-bold">{t(item.name)}</h3>
       <p className="text-muted">{t(item.text)}</p>
@@ -44,7 +44,7 @@ export default function TreatmentCard({ item, full = false }: { item: Treatment;
           <p className="rounded-lg bg-sky p-3 text-sm"><b>{t("What to expect:")}</b> {t(item.expect)}</p>
         </>
       )}
-      <a className="btn mt-1 w-fit" href={`${BOOK}?treatment=${item.id}#book`}>{t("Book this")}</a>
+      <a className="btn stretch mt-1 w-fit" href={`${BOOK}?treatment=${item.id}#book`}>{t("Book this")}</a>
     </article>
   );
 }

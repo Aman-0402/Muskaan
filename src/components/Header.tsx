@@ -14,10 +14,12 @@
  * libraries and images used here keep their own licenses.
  */
 
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
-import { BOOK, PAGES } from "../clinic";
+import { useEffect, useState } from "react";
+import { ChevronRight, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { BOOK, PAGES, directions, enquiry } from "../clinic";
 import { getLang, setLang, t } from "../i18n";
+import { openStatus } from "../logic.js";
+import { useHeaderHide, useNow } from "../motion";
 import { CLINIC } from "../site";
 import { TOOTH } from "./Loader";
 
@@ -46,12 +48,29 @@ function LanguageSwitch() {
 
 export default function Header({ page }: { page: string }) {
   const [open, setOpen] = useState(false);
+  const { away, lifted, show } = useHeaderHide(open);
+  const now = useNow();
+  const status = openStatus(CLINIC.hours, now, getLang());
+
+  useEffect(() => {
+    if (!open) return;
+    const before = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = before;
+      removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   const links = PAGES.map((p) => (
     <a key={p.id} href={p.href} aria-current={p.id === page ? "page" : undefined} className="nav-link">{t(p.label)}</a>
   ));
+  const tile = "btn h-auto min-h-16 flex-col gap-1 px-2 py-3 text-sm";
 
   return (
-    <header className="sticky top-0 z-20 bg-white">
+    <header onFocusCapture={show} className={`sticky top-0 z-20 bg-white transition-[transform,box-shadow] duration-300 ease-out motion-reduce:transition-none ${away ? "-translate-y-full" : ""} ${lifted ? "shadow-[0_10px_22px_-16px_rgb(0_0_0/0.5)]" : ""}`}>
       <div className="wrap flex min-h-18 items-center justify-between gap-2 sm:gap-4">
         <Logo />
         <nav aria-label={t("Main")} className="hidden gap-1 lg:flex">{links}</nav>
@@ -64,7 +83,30 @@ export default function Header({ page }: { page: string }) {
         </div>
       </div>
       <div className="stripe" aria-hidden />
-      {open && <nav id="menu" aria-label={t("Main")} className="menu wrap grid gap-1 pb-4 lg:hidden">{links}</nav>}
+      {open && (
+        <>
+          <button type="button" tabIndex={-1} aria-label={t("Close menu")} onClick={() => setOpen(false)} className="absolute inset-x-0 top-full h-dvh bg-ink/55 lg:hidden" />
+          <div id="menu" className="menu-sheet absolute inset-x-0 top-full max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain border-t border-line bg-white pb-5 shadow-2xl lg:hidden">
+            <nav aria-label={t("Main")} className="wrap grid pt-1">
+              {PAGES.map((p) => (
+                <a key={p.id} href={p.href} aria-current={p.id === page ? "page" : undefined}
+                  className="flex min-h-14 items-center justify-between gap-3 border-b border-line font-display text-xl font-bold aria-[current=page]:text-accent">
+                  {t(p.label)}<ChevronRight size={20} className="text-muted" aria-hidden />
+                </a>
+              ))}
+            </nav>
+            <div className="wrap mt-4 grid grid-cols-3 gap-2">
+              {CLINIC.phone && <a className={tile} href={`tel:+91${CLINIC.phone}`}><Phone size={20} aria-hidden />{t("Call")}</a>}
+              <a className={tile} href={enquiry()} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />WhatsApp</a>
+              <a className={tile} href={directions} target="_blank" rel="noreferrer"><MapPin size={20} aria-hidden />{t("Directions")}</a>
+            </div>
+            <div className="wrap mt-4 grid gap-3">
+              <p className={`text-center font-semibold ${status.open ? "text-open" : "text-closed"}`}>{status.text}</p>
+              <a className="btn btn-primary btn-lg w-full" href={BOOK}>{t("Book a visit")}</a>
+            </div>
+          </div>
+        </>
+      )}
     </header>
   );
 }

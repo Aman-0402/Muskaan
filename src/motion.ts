@@ -71,3 +71,34 @@ export function useMotion() {
     };
   }, []);
 }
+
+/** The header slides away while the reader scrolls down and comes back on any scroll up, at the top, or when the menu is open. */
+export function useHeaderHide(hold: boolean) {
+  const [hidden, setHidden] = useState(false);
+  const [lifted, setLifted] = useState(false);
+  useEffect(() => {
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let last = scrollY;
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const y = Math.max(0, scrollY);
+        setLifted(y > 8);
+        if (still) return;
+        const d = y - last;
+        if (y < 90) setHidden(false);
+        else if (Math.abs(d) > 6) setHidden(d > 0);
+        if (Math.abs(d) > 6) last = y;
+      });
+    };
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+  return { away: hidden && !hold, lifted, show: () => setHidden(false) };
+}

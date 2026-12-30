@@ -242,8 +242,10 @@ export function startJaw(host: HTMLElement, onPick: (type: ToothType | null) => 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 80);
   camera.position.set(0, 3.6, 15);
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // Phones get a lighter renderer: fewer pixels, and no edge smoothing where the screen is already dense.
+  const lite = matchMedia("(pointer: coarse)").matches || innerWidth < 900;
+  const renderer = new THREE.WebGLRenderer({ antialias: !lite || devicePixelRatio < 2, alpha: true, powerPreference: lite ? "low-power" : "default" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, lite ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.88;
   renderer.domElement.style.cssText = "display:block;width:100%;height:100%";

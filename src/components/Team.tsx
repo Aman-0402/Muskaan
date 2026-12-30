@@ -30,14 +30,14 @@ export default function Team() {
       <SectionHead id="team-title" title="Meet the dentists" text="Two dentists, so most problems are seen under one roof." />
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {CLINIC.dentists.map((d, i) => (
-          <article key={d.name} data-reveal className="grid gap-4 rounded-xl border border-line bg-white p-6 sm:grid-cols-[auto_1fr] sm:p-8">
+          <article key={d.name} data-reveal className="relative grid gap-4 rounded-xl border border-line bg-white p-6 transition-[border-color] duration-150 hover:border-ink focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-accent sm:grid-cols-[auto_1fr] sm:p-8">
             <Photo name={PHOTOS[i]} alt="A dentist in the clinic" w={800} h={800} className={`size-28 rounded-xl border-b-8 sm:size-36 ${i ? "border-sun" : "border-accent"}`} />
             <div className="grid content-start gap-2">
               <h3 className="font-display text-2xl font-bold">{t(d.name)}</h3>
               <p className="font-semibold text-accent">{t(d.role)}</p>
               <p className="text-muted">{t(d.note)}</p>
               <ul className="flex flex-wrap gap-2">{d.covers.map((c) => <li key={c} className="rounded-md bg-sky px-3 py-1 text-sm font-semibold">{t(c)}</li>)}</ul>
-              <a className="btn mt-1 w-fit" href={`${BOOK}?dentist=${encodeURIComponent(d.name)}#book`}><CalendarCheck size={18} aria-hidden />{t("Book with {name}", { name: t(d.name) })}</a>
+              <a className="btn stretch mt-1 w-fit" href={`${BOOK}?dentist=${encodeURIComponent(d.name)}#book`}><CalendarCheck size={18} aria-hidden />{t("Book with {name}", { name: t(d.name) })}</a>
             </div>
           </article>
         ))}

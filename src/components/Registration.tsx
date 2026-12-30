@@ -30,15 +30,20 @@ export default function Registration() {
         <div className="self-start rounded-xl border border-line bg-white p-6 sm:p-8">
           <h3 className="flex items-center gap-2 font-display text-2xl font-bold"><BadgeCheck size={24} className="text-accent" aria-hidden />{t("Our dentists are registered")}</h3>
           <p className="mt-2 text-lg text-muted">{t("Registered with the {council}.", { council: t(REGISTRATION.council) })}</p>
-          <ul className="mt-5 grid gap-4">
+          <div className="mt-5 rounded-xl border-2 border-ink bg-sun-soft p-4 sm:p-5">
+            <p className="text-sm font-semibold text-muted">{t("Clinic registration no.")}</p>
+            <p className="mt-1 font-display text-2xl font-bold tracking-wide tabular-nums break-words sm:text-3xl">{REGISTRATION.clinicNumber}</p>
+          </div>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             {CLINIC.dentists.map((d) => (
-              <li key={d.name} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-line pt-4 first:border-t-0 first:pt-0">
-                <span className="font-display text-xl font-bold">{t(d.name)}</span>
-                <span className="text-lg">{REGISTRATION.dentists[d.name]?.degree}, {t("registration no.")} <strong>{REGISTRATION.dentists[d.name]?.number}</strong></span>
+              <li key={d.name} className="rounded-xl border border-line bg-sky/60 p-4">
+                <p className="font-display text-xl font-bold">{t(d.name)}</p>
+                <p className="text-muted">{REGISTRATION.dentists[d.name]?.degree}</p>
+                <p className="mt-2 text-sm font-semibold text-muted">{t("registration no.")}</p>
+                <p className="font-display text-xl font-bold tracking-wide tabular-nums break-words">{REGISTRATION.dentists[d.name]?.number}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-lg">{t("Clinic registration no.")} <strong>{REGISTRATION.clinicNumber}</strong></p>
           <p className="mt-2 text-muted">{t("These are sample numbers for a sample site. A real clinic shows its own, on this page and at the clinic desk.")}</p>
         </div>
 
