@@ -19,13 +19,13 @@ import { SectionHead } from "../components/Blocks";
 import Facts from "../components/Facts";
 import Finder from "../components/Finder";
 import FirstVisit from "../components/FirstVisit";
-import { HeroArt } from "../components/SmileArt";
 import TreatmentCard from "../components/TreatmentCard";
 import Viewer from "../components/Viewer";
 import { BOOK, PAGES } from "../clinic";
 import { getLang, t } from "../i18n";
 import { openStatus } from "../logic.js";
 import { useNow } from "../motion";
+import { Photo } from "../photo";
 import { CLINIC, treatment } from "../site";
 
 const POPULAR = ["checkup", "filling", "rootcanal", "braces", "whitening", "implant"];
@@ -47,12 +47,22 @@ export default function Home() {
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[34rem] lg:max-w-[clamp(18rem,calc(100svh-14rem),34rem)]">
-            <HeroArt />
+            <Photo name="hero" w={1100} h={880} eager alt="A dentist and a smiling patient in a bright clinic" className="aspect-[5/4] w-full rounded-xl border-2 border-ink shadow-[8px_8px_0_var(--color-ink)]" />
           </div>
         </div>
       </section>
 
       <Facts />
+
+      <section className="wrap pt-14 sm:pt-20" aria-labelledby="inside-title">
+        <SectionHead id="inside-title" title="A calm room, gentle hands" text="Bright rooms, clean tools and a dentist who explains each step." />
+        <div data-reveal className="mt-8 grid gap-4 sm:grid-cols-3 sm:gap-6">
+          {[["room-chair", "A patient resting in a bright treatment room", "border-sky"], ["room-check", "A dentist checking teeth with a small mirror", "border-sun"], ["room-tools", "Clean dental tools and a tooth model", "border-mint"]].map(([name, alt, tone]) => (
+            <Photo key={name} name={name} alt={alt} w={900} h={700} className={`aspect-[9/7] w-full rounded-xl border-b-8 ${tone}`} />
+          ))}
+        </div>
+      </section>
+
       <Finder />
       <Viewer />
 

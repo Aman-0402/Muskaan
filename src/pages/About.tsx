@@ -19,6 +19,7 @@ import Faq from "../components/Faq";
 import Registration from "../components/Registration";
 import Team from "../components/Team";
 import { t } from "../i18n";
+import { Photo } from "../photo";
 
 const PROMISES = [
   ["We explain first", "You see what we see, in plain words, before anything is done."],
@@ -30,6 +31,9 @@ export default function About() {
   return (
     <>
       <PageHead title="About Muskaan" text="A family dental clinic that explains first, treats gently and tells you the cost up front." />
+      <section className="wrap pt-10 sm:pt-14">
+        <Photo name="about" alt="A patient waiting calmly while a dental nurse prepares the room" w={1400} h={700} className="aspect-[2/1] max-h-[26rem] w-full rounded-xl border-b-8 border-sun" />
+      </section>
       <section className="wrap py-14 sm:py-20" aria-labelledby="promise-title">
         <SectionHead id="promise-title" title="How we work" />
         <ul className="mt-8 grid gap-6 md:grid-cols-3">

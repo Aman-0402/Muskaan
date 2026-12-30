@@ -19,6 +19,14 @@
  * A missing key shows the English text, so nothing breaks; `window.__missing` lists them in development.
  */
 export const HI = {
+  "A calm room, gentle hands": "शांत कमरा, नरम हाथ",
+  "Bright rooms, clean tools and a dentist who explains each step.": "रोशन कमरे, साफ़ औज़ार और ऐसा डेंटिस्ट जो हर कदम समझाता है।",
+  "A dentist and a smiling patient in a bright clinic": "रोशन क्लिनिक में डेंटिस्ट और मुस्कुराता मरीज़",
+  "A patient resting in a bright treatment room": "रोशन इलाज के कमरे में आराम करता मरीज़",
+  "A dentist checking teeth with a small mirror": "छोटे शीशे से दाँत देखता डेंटिस्ट",
+  "Clean dental tools and a tooth model": "साफ़ डेंटल औज़ार और दाँतों का मॉडल",
+  "A dentist in the clinic": "क्लिनिक में डेंटिस्ट",
+  "A patient waiting calmly while a dental nurse prepares the room": "डेंटल नर्स के कमरा तैयार करते समय शांति से इंतज़ार करता मरीज़",
   "1. Tap the place": "1. जगह छुएँ",
   "2. How does it feel?": "2. कैसा महसूस हो रहा है?",
   "3D could not start on this device. The pictures and text below still work.": "इस डिवाइस पर 3D शुरू नहीं हो सका। नीचे की तस्वीरें और लिखा हुआ अब भी काम करता है।",
@@ -87,7 +95,7 @@ export const HI = {
   "Patient name": "मरीज़ का नाम",
   "Pick a day, send one message. The clinic confirms your time.": "दिन चुनें, एक संदेश भेजें। क्लिनिक आपका समय पक्का कर देगा।",
   "Pick a day. Send one message. We reply to confirm your time.": "दिन चुनें। एक संदेश भेजें। हम आपका समय पक्का करने के लिए जवाब देंगे।",
-  "Pictures drawn for this site.": "इस साइट के लिए बनाई गई तस्वीरें।",
+  "Stock photos stand in for the real clinic.": "असली क्लिनिक की जगह स्टॉक तस्वीरें लगी हैं।",
   "Preferred date": "पसंदीदा तारीख़",
   "Preferred time": "पसंदीदा समय",
   "Problem (optional)": "समस्या (ज़रूरी नहीं)",

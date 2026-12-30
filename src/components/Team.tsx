@@ -17,12 +17,13 @@
 import { CalendarCheck } from "lucide-react";
 import { BOOK } from "../clinic";
 import { t } from "../i18n";
+import { Photo } from "../photo";
 import { CLINIC } from "../site";
 import { SectionHead } from "./Blocks";
 
-const initials = (name: string) => name.replace("Dr. ", "").split(" ").map((w) => w[0]).join("");
+const PHOTOS = ["dentist-2", "dentist-1"];
 
-/** The two sample dentists. They are drawn badges, not photos. */
+/** The two sample dentists. The pictures are stock stand-ins. */
 export default function Team() {
   return (
     <section className="wrap py-14 sm:py-20" aria-labelledby="team-title">
@@ -30,7 +31,7 @@ export default function Team() {
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {CLINIC.dentists.map((d, i) => (
           <article key={d.name} data-reveal className="grid gap-4 rounded-xl border border-line bg-white p-6 sm:grid-cols-[auto_1fr] sm:p-8">
-            <span className={`grid size-24 place-items-center rounded-full font-display text-4xl font-bold sm:size-28 ${i ? "bg-sun text-ink" : "bg-accent text-white"}`} aria-hidden>{initials(d.name)}</span>
+            <Photo name={PHOTOS[i]} alt="A dentist in the clinic" w={800} h={800} className={`size-28 rounded-xl border-b-8 sm:size-36 ${i ? "border-sun" : "border-accent"}`} />
             <div className="grid content-start gap-2">
               <h3 className="font-display text-2xl font-bold">{t(d.name)}</h3>
               <p className="font-semibold text-accent">{t(d.role)}</p>
