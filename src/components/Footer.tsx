@@ -100,6 +100,7 @@ export default function Footer() {
       </section>
 
       <div className="wrap mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-6 text-sm text-white/70">
+        <p className="w-full max-w-2xl">{t("On a real site you buy your own domain, in your own name and with your own ID, for the years you choose. The domain, its renewals and any legal matter about it are yours, not ours.")}</p>
         <p>{t("Stock photos stand in for the real clinic.")}</p>
         {DEVELOPER.name && (
           <p>

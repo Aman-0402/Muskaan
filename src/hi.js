@@ -99,6 +99,7 @@ export const HI = {
   "Pick a day, send one message. The clinic confirms your time.": "दिन चुनें, एक संदेश भेजें। क्लिनिक आपका समय पक्का कर देगा।",
   "Pick a day. Send one message. We reply to confirm your time.": "दिन चुनें। एक संदेश भेजें। हम आपका समय पक्का करने के लिए जवाब देंगे।",
   "Stock photos stand in for the real clinic.": "असली क्लिनिक की जगह स्टॉक तस्वीरें लगी हैं।",
+  "On a real site you buy your own domain, in your own name and with your own ID, for the years you choose. The domain, its renewals and any legal matter about it are yours, not ours.": "असली साइट पर डोमेन आप खुद अपने नाम और अपनी आईडी से, जितने साल चाहें उतने के लिए खरीदेंगे। डोमेन, उसका रिन्यूअल और उससे जुड़ा कोई भी कानूनी मामला आपकी ज़िम्मेदारी है, हमारी नहीं।",
   "Preferred date": "पसंदीदा तारीख़",
   "Preferred time": "पसंदीदा समय",
   "Problem (optional)": "समस्या (ज़रूरी नहीं)",
